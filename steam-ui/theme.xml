@@ -9,12 +9,15 @@
          matching the official-theme pattern (scheme-controlled vars live only in colorScheme blocks,
          never at root, so nothing competes with the selection). -->
     <variables>
-        <!-- corner-radius tokens. Big Picture is fully rectangular, so these are 0.
-             Kept as tokens (not removed) so fillets can be re-enabled in one place;
-             cornerRadius is screen-WIDTH-relative in ES-DE (same px on every element). -->
-        <rad>0</rad>          <!-- detail media -->
-        <radTile>0</radTile>      <!-- grid capsules -->
-        <radButton>0</radButton>  <!-- short controls e.g. Play -->
+        <!-- corner-radius tokens; cornerRadius is screen-WIDTH-relative in ES-DE (same px on
+             every element). Matched to real Big Picture (owner-confirmed reference):
+             capsules, hero banners and media are SQUARE; only buttons and tab chips round —
+             and those are baked into their SVGs (play-button.svg rx, tab-pill.svg stadium),
+             because an engine crop on play-button would round its baked shadow's bounding
+             box, not the green face. So all three tokens stay 0. -->
+        <rad>0</rad>          <!-- detail media (square, like BP banners) -->
+        <radTile>0</radTile>      <!-- grid capsules (square, like BP; also frame-matched) -->
+        <radButton>0</radButton>  <!-- Play: rounding baked into the asset -->
         <!-- NOTE: section-strip nav defaults live in _inc/section-state/_default.xml, NOT here:
              root-level variables take precedence over included ones in ES-DE, so defaults kept
              here could never be overridden by the per-collection section-state includes. -->
@@ -26,7 +29,9 @@
          variant) so it is independent of the hero/layout variant; variants are resolved later and
          would otherwise override these. The detail media is cover-cropped to a fixed box, so the
          chain is screenshot-first (marquee schemes were removed — wide logos crop badly). -->
-    <colorScheme name="screenshotVideo"><variables><detailMediaType>screenshot, cover</detailMediaType><mediaDelay>2.5</mediaDelay></variables></colorScheme>
+    <!-- mediaDelay 4.0: long enough that casual grid scrolling never spins up video decode
+         (a real battery cost on budget handhelds); dwelling on a game still rewards. -->
+    <colorScheme name="screenshotVideo"><variables><detailMediaType>screenshot, cover</detailMediaType><mediaDelay>4.0</mediaDelay></variables></colorScheme>
     <colorScheme name="screenshotStill"><variables><detailMediaType>screenshot, cover</detailMediaType><mediaDelay>100000</mediaDelay></variables></colorScheme>
 
     <!-- 4 variants = {hero neon, hero art} x {grid, list}. Detail media is the colorScheme axis above.

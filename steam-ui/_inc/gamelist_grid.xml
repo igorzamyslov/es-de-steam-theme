@@ -22,8 +22,10 @@
             <fontSize>${fsTab}</fontSize>
             <itemSize>${gridItemX} ${gridItemY}</itemSize>
             <itemSpacing>${gridSpacing}</itemSpacing>
-            <!-- itemScale 1.01: minor focus zoom; itemY trimmed in scale.xml so rows still snap right -->
-            <itemScale>1.01</itemScale>
+            <!-- itemScale 1.05: a focus zoom that is actually visible on a 6-7" screen (1.01 grew
+                 a Deck tile by ~0.15mm). gridItemY in scale.xml is pre-divided by 1.05 so rows
+                 still snap right (fractionalRows=false). -->
+            <itemScale>1.05</itemScale>
             <scaleInwards>true</scaleInwards>
             <fractionalRows>${gridFractional}</fractionalRows>
             <!-- cover inset to 0.91 of the cell -> margin holds the bottom drop shadow; even gap to the frame -->

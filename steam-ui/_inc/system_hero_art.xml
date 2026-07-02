@@ -2,7 +2,7 @@
     <include>./helpsystem.xml</include>
     <include>./status.xml</include>
     <!-- official ES-DE per-system metadata FIRST: defines ${systemName} + ${systemColor} (hero
-         tint + platform tab underline + focused icon); must precede section-state, which reads it.
+         tint + platform tab pill + focused icon); must precede section-state, which reads it.
          section-accent below overrides ${systemColor} for the auto-collections. -->
     <include>./../system-metadata/_default.xml</include>
     <include>./../system-metadata/${system.theme}.xml</include>
@@ -13,7 +13,7 @@
     <!-- spec-line composition (after metadata so the nested vars resolve) -->
     <include>./spec-overrides/_default.xml</include>
     <include>./spec-overrides/${system.theme}.xml</include>
-    <!-- section-strip highlight state: which tab is active. Platform underline = ${systemColor};
+    <!-- section-strip highlight state: which tab is active. Platform pill = ${systemColor};
          the three collections use ${cAccent}. _default first, then per-collection override. -->
     <include>./section-state/_default.xml</include>
     <include>./section-state/${system.theme}.xml</include>
@@ -48,7 +48,7 @@
         </image>
         <!-- description card: solid dark backing so the text block stays legible over busy art. -->
         <image name="infoPanel">
-            <pos>0.03 ${heroCardY}</pos><size>0.47 ${heroCardH}</size>
+            <pos>0.03 ${heroCardY}</pos><size>${heroCardW} ${heroCardH}</size>
             <path>./../assets/ui/info-panel.svg</path>
             <zIndex>9</zIndex>
         </image>
@@ -61,7 +61,7 @@
             <color>${cAccent}</color><zIndex>10</zIndex>
         </text>
         <text name="sysName">
-            <pos>0.05 ${heroNameY}</pos><size>0.44 0.09</size>
+            <pos>0.05 ${heroNameY}</pos><size>${heroTextW} 0.09</size>
             <text>${systemName}</text>
             <container>true</container><containerType>horizontal</containerType>
             <fontPath>${fontDisplay}</fontPath><fontSize>${fsHero}</fontSize>
@@ -83,7 +83,7 @@
         </text>
         <!-- system description fills the empty space; scrolls if long; legible over the rail shelf / left scrim -->
         <text name="sysDesc">
-            <pos>0.05 ${heroDescY}</pos><size>0.44 ${heroDescH}</size>
+            <pos>0.05 ${heroDescY}</pos><size>${heroTextW} ${heroDescH}</size>
             <text>${systemDescription}</text>
             <container>true</container><containerType>vertical</containerType>
             <fontPath>${fontRegular}</fontPath><fontSize>${fsMeta}</fontSize>

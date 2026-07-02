@@ -3,7 +3,16 @@
        x9-191 / y13.5-286.5. This frame is a uniform 5 units outside it on every side. Drawn at
        the full cell (selectorRelativeScale 1.0); since the cell is a true 2:3 (per-aspect tile
        widths in scale.xml) the viewBox->cell scale is uniform, so 5 units = the same pixels on
-       all four sides -> an EVEN gap. -->
+       all four sides -> an EVEN gap.
+
+       Handheld-first weights (2026-07-01): a focused medium tile is ~110-175px wide, so the
+       viewBox->screen scale is ~0.55-0.87. The old 2.6-unit stroke fell to ~1.5px at 720p;
+       the 3.4-unit core now holds >=2px everywhere. The two wider low-opacity strokes are a
+       baked glow (lunasvg has no <filter>/blur) so the frame reads at a glance on 6-7" screens. -->
   <rect x="4" y="8.5" width="192" height="283"
-        fill="none" stroke="#d6dee6" stroke-opacity="0.92" stroke-width="2.6"/>
+        fill="none" stroke="#d6dee6" stroke-opacity="0.12" stroke-width="7"/>
+  <rect x="4" y="8.5" width="192" height="283"
+        fill="none" stroke="#d6dee6" stroke-opacity="0.30" stroke-width="5"/>
+  <rect x="4" y="8.5" width="192" height="283"
+        fill="none" stroke="#ffffff" stroke-opacity="0.95" stroke-width="3.4"/>
 </svg>

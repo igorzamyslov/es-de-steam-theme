@@ -3,7 +3,7 @@
          Included before section-state/${system.theme}.xml so a focused collection's
          override wins (last include wins; mirrors the system-metadata _default pattern).
          active text = e8edf2 (cText), inactive = 8f98a0 (readable grey);
-         active underline: Platforms = ${systemColor} (per-platform); the three collections use
+         active tab pill: Platforms = ${systemColor} (per-platform); the three collections use
          ${cAccent} (set in their own overrides). Rail icons use fixed literals (see the hero modules). -->
     <variables>
         <secTxtLibrary>8f98a0ff</secTxtLibrary>

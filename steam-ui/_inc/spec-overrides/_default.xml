@@ -7,9 +7,16 @@
         <!-- hero eyebrow kind; collection-type systems override to "Collection" in their per-system
              file here (loaded after this default, so they win). -->
         <heroKind>Platform</heroKind>
-        <!-- neon hero subject: platforms show the colour logo; collections cross-fade to the clean
-             white label (opacity toggles avoid risky nested-variable paths / <visible>). -->
+        <!-- neon hero subject: platforms show the white logo; the three auto-collections hide it
+             (opacity toggles avoid risky nested-variable paths / <visible>). heroLabelOpacity is
+             kept as a hook for label-mode systems, but the auto-collections now hide the label too
+             (it duplicated the info-card title) and widen the card instead. -->
         <heroColorOpacity>1</heroColorOpacity>
         <heroLabelOpacity>0</heroLabelOpacity>
+        <!-- info-card width + inner text width (card x=0.03, text x=0.05). Platforms keep the
+             card left of the hero logo; collections override these to spend the freed right half
+             on a wider card (see auto-*.xml here). -->
+        <heroCardW>0.47</heroCardW>
+        <heroTextW>0.44</heroTextW>
     </variables>
 </theme>

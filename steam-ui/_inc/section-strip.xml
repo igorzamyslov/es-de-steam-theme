@@ -3,15 +3,22 @@
          matching the focused system lights up. Rendered in BOTH system and gamelist views so
          the header is consistent. ${secTxt*}/${secUn*} are global (set by the section-state
          includes in the system-hero module). ${system.theme} in the gamelist is that gamelist's
-         system, so the active tab tracks where you are (and L1/R1 move it if "Quick system
-         select = Shoulders"). Tab order matches the rail's collection order.
-         All header elements are stationary=always so they don't slide during view transitions.
-         Tabs are LEFT-aligned (Steam Big Picture); the clock + battery/wifi sit on the right
-         (see status.xml). -->
+         system, so the active tab tracks where you are (L1/R1 move it if "Quick system
+         select = Shoulders" - hence the L1/R1 hints flanking the group). Tab order matches the
+         rail's collection order. All header elements are stationary=always so they don't slide
+         during view transitions.
+
+         Real Big Picture layout: the tab group is CENTERED, and the active tab sits on a stadium
+         PILL (not an underline). The pill asset is a white stadium at ~32% baked alpha; the
+         element <color> multiplies it with the per-tab section-state colour (${secUn*}:
+         per-platform ${systemColor} on Platforms, the collection accent on the three collections,
+         transparent when inactive) - so the Big Picture pill form keeps the per-system accent.
+         Pill widths/centers are hand-tuned per font size in scale.xml (no text measurement in
+         ES-DE). The clock + battery sit on the right (see status.xml). -->
 
     <view name="system, gamelist">
         <!-- dedicated top bar, mirrors the footer. zIndex 10 = above hero art/scrims (<=8),
-             below tabs (46) and the status overlay. NOTE: <systemstatus> does NOT support <zIndex>. -->
+             below pills (45) and tabs (46). NOTE: <systemstatus> does NOT support <zIndex>. -->
         <image name="topBar">
             <pos>0 0</pos><size>1 0.056</size>
             <path>./../assets/ui/topbar.svg</path>
@@ -19,57 +26,74 @@
             <zIndex>10</zIndex>
         </image>
 
-        <!-- tabs: vertical center y 0.028 (same row as clock/battery). Left-aligned cluster:
+        <!-- L1/R1 quick-select hints bracketing the tab group (Big Picture does the same on its
+             library tab row). Muted so they read as affordance, not content. -->
+        <text name="secHintL1">
+            <pos>${l1X} 0.028</pos><origin>0.5 0.5</origin><size>0.04 0.04</size>
+            <text>L1</text>
+            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsTab}</fontSize>
+            <horizontalAlignment>center</horizontalAlignment>
+            <color>${cMuted}</color><stationary>always</stationary><zIndex>46</zIndex>
+        </text>
+        <text name="secHintR1">
+            <pos>${r1X} 0.028</pos><origin>0.5 0.5</origin><size>0.04 0.04</size>
+            <text>R1</text>
+            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsTab}</fontSize>
+            <horizontalAlignment>center</horizontalAlignment>
+            <color>${cMuted}</color><stationary>always</stationary><zIndex>46</zIndex>
+        </text>
+
+        <!-- active-tab pills: BELOW the labels (zIndex 45 vs 46); inactive = transparent colour -->
+        <image name="secPillLibrary">
+            <pos>${tabX1} 0.028</pos><origin>0.5 0.5</origin><size>${tabWLib} ${pillH}</size>
+            <path>./../assets/ui/tab-pill.svg</path>
+            <color>${secUnLibrary}</color><stationary>always</stationary><zIndex>45</zIndex>
+        </image>
+        <image name="secPillFavorites">
+            <pos>${tabX2} 0.028</pos><origin>0.5 0.5</origin><size>${tabWFav} ${pillH}</size>
+            <path>./../assets/ui/tab-pill.svg</path>
+            <color>${secUnFav}</color><stationary>always</stationary><zIndex>45</zIndex>
+        </image>
+        <image name="secPillRecent">
+            <pos>${tabX3} 0.028</pos><origin>0.5 0.5</origin><size>${tabWRec} ${pillH}</size>
+            <path>./../assets/ui/tab-pill.svg</path>
+            <color>${secUnRecent}</color><stationary>always</stationary><zIndex>45</zIndex>
+        </image>
+        <image name="secPillPlatforms">
+            <pos>${tabX4} 0.028</pos><origin>0.5 0.5</origin><size>${tabWPlat} ${pillH}</size>
+            <path>./../assets/ui/tab-pill.svg</path>
+            <color>${secUnPlat}</color><stationary>always</stationary><zIndex>45</zIndex>
+        </image>
+
+        <!-- tabs: vertical center y 0.028 (same row as clock/battery), centered as a group:
              LIBRARY - FAVORITES - RECENT - PLATFORMS -->
         <text name="secLibrary">
-            <pos>0.07 0.028</pos><origin>0.5 0.5</origin><size>0.13 0.04</size>
+            <pos>${tabX1} 0.028</pos><origin>0.5 0.5</origin><size>0.13 0.04</size>
             <text>LIBRARY</text>
-            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsTab}</fontSize>
+            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsNav}</fontSize>
             <horizontalAlignment>center</horizontalAlignment>
             <color>${secTxtLibrary}</color><stationary>always</stationary><zIndex>46</zIndex>
         </text>
         <text name="secFavorites">
-            <pos>0.18 0.028</pos><origin>0.5 0.5</origin><size>0.13 0.04</size>
+            <pos>${tabX2} 0.028</pos><origin>0.5 0.5</origin><size>0.13 0.04</size>
             <text>FAVORITES</text>
-            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsTab}</fontSize>
+            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsNav}</fontSize>
             <horizontalAlignment>center</horizontalAlignment>
             <color>${secTxtFav}</color><stationary>always</stationary><zIndex>46</zIndex>
         </text>
         <text name="secRecent">
-            <pos>0.29 0.028</pos><origin>0.5 0.5</origin><size>0.13 0.04</size>
+            <pos>${tabX3} 0.028</pos><origin>0.5 0.5</origin><size>0.13 0.04</size>
             <text>RECENT</text>
-            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsTab}</fontSize>
+            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsNav}</fontSize>
             <horizontalAlignment>center</horizontalAlignment>
             <color>${secTxtRecent}</color><stationary>always</stationary><zIndex>46</zIndex>
         </text>
         <text name="secPlatforms">
-            <pos>0.41 0.028</pos><origin>0.5 0.5</origin><size>0.13 0.04</size>
+            <pos>${tabX4} 0.028</pos><origin>0.5 0.5</origin><size>0.13 0.04</size>
             <text>PLATFORMS</text>
-            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsTab}</fontSize>
+            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsNav}</fontSize>
             <horizontalAlignment>center</horizontalAlignment>
             <color>${secTxtPlat}</color><stationary>always</stationary><zIndex>46</zIndex>
         </text>
-
-        <!-- accent underline under the active label; per-tab widths roughly match each word -->
-        <image name="secUnLibrary">
-            <pos>0.07 0.047</pos><origin>0.5 0</origin><size>${unwLib} 0.005</size>
-            <path>./../assets/ui/tab-underline.svg</path>
-            <color>${secUnLibrary}</color><stationary>always</stationary><zIndex>46</zIndex>
-        </image>
-        <image name="secUnFavorites">
-            <pos>0.18 0.047</pos><origin>0.5 0</origin><size>${unwFav} 0.005</size>
-            <path>./../assets/ui/tab-underline.svg</path>
-            <color>${secUnFav}</color><stationary>always</stationary><zIndex>46</zIndex>
-        </image>
-        <image name="secUnRecent">
-            <pos>0.29 0.047</pos><origin>0.5 0</origin><size>${unwRec} 0.005</size>
-            <path>./../assets/ui/tab-underline.svg</path>
-            <color>${secUnRecent}</color><stationary>always</stationary><zIndex>46</zIndex>
-        </image>
-        <image name="secUnPlatforms">
-            <pos>0.41 0.047</pos><origin>0.5 0</origin><size>${unwPlat} 0.005</size>
-            <path>./../assets/ui/tab-underline.svg</path>
-            <color>${secUnPlat}</color><stationary>always</stationary><zIndex>46</zIndex>
-        </image>
     </view>
 </theme>

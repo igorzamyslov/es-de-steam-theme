@@ -1,6 +1,6 @@
 # Steam UI for ES-DE
 
-A theme for [ES-DE](https://es-de.org/) (EmulationStation Desktop Edition) that recreates the modern Steam Big Picture / Steam Deck UI. The system view has a bottom rail of **full-colour system-logo capsules** over a dark, full-bleed hero — the focused system shown as a large white logo (collections as a clean white label) beside an info card with its details; the gamelist shows a capsule grid (or list) with a detail panel on the right. The palette is dark throughout — Steam's characteristic navy, with a Steam-blue accent on the active nav. Per-system colour comes through the rail capsules and a subtle hero tint. **ES-DE only** — runs on Steam Deck, desktop, and distros that bundle ES-DE (not a muOS/Knulli/ROCKNIX/Batocera theme).
+A theme for [ES-DE](https://es-de.org/) (EmulationStation Desktop Edition) that recreates the modern Steam Big Picture / Steam Deck UI. The system view has a bottom rail of **full-colour system-logo capsules** over a dark, full-bleed hero — the focused platform shown as a large white logo beside an info card with its details (collections skip the logo and use a wider card instead); the gamelist shows a capsule grid (or list) with a detail panel on the right. The palette is dark throughout — Steam's characteristic navy, with a Steam-blue accent on the active nav. Per-system colour comes through the rail capsules and a subtle hero tint. **ES-DE only** — runs on Steam Deck, desktop, and distros that bundle ES-DE (not a muOS/Knulli/ROCKNIX/Batocera theme).
 
 It adapts to your display: a per-font-size type-and-density scale with a side-panel layout (grid/list left, detail panel right) across all supported aspect ratios — `16:9 / 16:10 / 4:3 / 5:4 / 3:2 / 5:3` and ultrawide `19.5:9 / 20:9 / 21:9`. Four variants (hero style × gamelist layout) combine with two color-scheme media modes.
 
@@ -23,7 +23,7 @@ It adapts to your display: a per-font-size type-and-density scale with a side-pa
    - Custom data directory: `<your data path>/themes/`
 4. Launch ES-DE, open **UI Settings → Theme**, and select **Steam UI**.
 
-> **Small screens (5–6" handhelds):** the default **Medium** font size is the densest grid. For comfortable reading, set **UI Settings → Theme font size** to **Large** or **X-Large**.
+> **Handheld-first defaults:** the default **Medium** font size is tuned for 6–7" screens (Steam Deck class) — no settings change needed. On very small screens (≤5") or if you prefer big two-row capsules, set **UI Settings → Theme font size** to **Large**.
 >
 > **Not in the ES-DE theme downloader yet** — manual install (above) required for now.
 
@@ -51,8 +51,8 @@ The **color scheme** axis picks how the detail panel presents a game's media. Th
 
 | Color scheme | Behavior |
 | --- | --- |
-| **Screenshot → Video** *(default)* | screenshot still shows first, then the game's video auto-plays |
-| **Screenshot (no video)** | screenshot still only — no video playback |
+| **Screenshot → Video** *(default)* | screenshot still shows first; the game's video auto-plays after you dwell on a game (~4 s — casual scrolling never triggers playback) |
+| **Screenshot (no video)** | screenshot still only — no video playback. **Battery saver:** video decode is a real power cost on budget handhelds; pick this scheme for longer unplugged sessions |
 
 If the chosen still or video isn't scraped, the panel falls back to a placeholder.
 
@@ -60,11 +60,11 @@ If the chosen still or video isn't scraped, the panel falls back to a placeholde
 
 ## Theme font size
 
-The theme scales typography **and** grid density together:
+The theme scales typography **and** grid density together, and is **handheld-first**: the default is sized for reading on a 6–7" screen at arm's length.
 
-- **Medium** — densest grid, compact type.
-- **Large** — fewer, larger capsules; wider detail panel with bigger video.
-- **X-Large** — largest capsules and type; couch/TV distance.
+- **Medium** *(default)* — comfortable handheld scale: three grid rows, wide detail panel with the biggest video.
+- **Large** — big two-row capsules (the most legible browsing on small screens), slightly larger type.
+- **X-Large** — the same two-row grid with couch/TV typography.
 
 ---
 
@@ -98,6 +98,8 @@ The "Hero (art)" variants show a placeholder until you add per-platform backgrou
 ---
 
 ## Screenshots
+
+> Captured before the 2026-07 handheld-first retune (larger default type, two-row Large grid, collections without the hero wordmark) — re-capture pending; the structure is unchanged.
 
 ### System view — Library collection (hero · neon)
 
