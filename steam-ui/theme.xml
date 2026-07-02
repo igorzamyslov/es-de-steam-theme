@@ -34,8 +34,9 @@
     <colorScheme name="screenshotVideo"><variables><detailMediaType>screenshot, cover</detailMediaType><mediaDelay>4.0</mediaDelay></variables></colorScheme>
     <colorScheme name="screenshotStill"><variables><detailMediaType>screenshot, cover</detailMediaType><mediaDelay>100000</mediaDelay></variables></colorScheme>
 
-    <!-- 4 variants = {hero neon, hero art} x {grid, list}. Detail media is the colorScheme axis above.
-         First variant is the default: Hero (neon) · Grid. -->
+    <!-- 6 variants = {hero neon, hero art} x {grid, list, immersive grid}. Detail media is the
+         colorScheme axis above. First variant is the default: Hero (neon) · Grid.
+         Immersive = the real Big Picture library: a full-width wall of capsules, no detail panel. -->
     <variant name="heroNeonGrid">
         <include>./_inc/system_hero_neon.xml</include>
         <include>./_inc/gamelist_grid.xml</include>
@@ -44,6 +45,10 @@
         <include>./_inc/system_hero_neon.xml</include>
         <include>./_inc/gamelist_list.xml</include>
     </variant>
+    <variant name="heroNeonImmersive">
+        <include>./_inc/system_hero_neon.xml</include>
+        <include>./_inc/gamelist_grid_immersive.xml</include>
+    </variant>
     <variant name="heroArtGrid">
         <include>./_inc/system_hero_art.xml</include>
         <include>./_inc/gamelist_grid.xml</include>
@@ -51,6 +56,10 @@
     <variant name="heroArtList">
         <include>./_inc/system_hero_art.xml</include>
         <include>./_inc/gamelist_list.xml</include>
+    </variant>
+    <variant name="heroArtImmersive">
+        <include>./_inc/system_hero_art.xml</include>
+        <include>./_inc/gamelist_grid_immersive.xml</include>
     </variant>
 
     <!-- Aspect-ratio reflow overrides are deferred (must be variant-scoped; a global

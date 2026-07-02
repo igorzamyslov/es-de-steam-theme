@@ -404,3 +404,30 @@ came from"). Element-by-element comparison drove these changes:
   the game page (ES-DE tracks play *count*, not hours; a fifth metadata row would cost
   a description line on handheld); the Play dropdown split-button (decorative, no
   action to attach).
+
+---
+
+## 10. Post-1.2.0 round (2026-07-02)
+
+Shipped after the 1.2.0 release, on the owner's "think of additional improvements and
+implement them" brief:
+
+- **`fsKey` — dedicated small size for the uppercase metadata keys.** Measured against
+  the real Inter SemiBold advance widths (fontTools: "DEVELOPER" = 5.897 em), the
+  §9 uppercase keys at full `fsMeta` *overflow* their column on 16:10/4:3/5:4
+  (e.g. 0.092 screen-width on a Deck vs the 0.085 column). Fix: keys render at
+  `fsKey` (0.0195/0.021/0.022 per size — also closer to BP's small caps-labels) and
+  the key columns widened (`pKeyW` 0.095/0.105/0.115; wide panel 0.11, values at
+  0.625). Verified arithmetically against every supported aspect ratio incl. 5:4.
+- **Immersive grid variants (fork D, delivered).** `gamelist_grid_immersive.xml`: the
+  real BP library — a full-width wall of capsules (region `gridSizeFull`,
+  0.035–0.965), no detail panel; same tiles/rows/focus treatment as the side-panel
+  grid, so ~9 columns on 16:9 Medium / 8 on a Deck. Variant matrix 4 → 6
+  (`heroNeonImmersive`, `heroArtImmersive`); README updated. Cheaper than feared: tile
+  geometry is row-count-driven, so the whole variant is one region-width variable plus
+  a file that omits `detail.xml`.
+- **`scripts/check-theme-vars.py` + pre-commit/CI hook.** Automates the "every
+  `${var}` resolves to a `<variables>` definition" cross-check that previously ran by
+  hand — undefined variables fail silently in ES-DE, and the §8/§9 refactors renamed a
+  dozen of them. Checks existence (not declaration order; that depends on the
+  per-system include chain).

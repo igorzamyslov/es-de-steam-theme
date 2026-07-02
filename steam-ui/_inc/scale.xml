@@ -11,6 +11,11 @@
          2 rows large/x-large = (0.745 - 0.020)/(2*1.05) = 0.345. The FOCUSED tile renders at
          itemY*1.05; unfocused tiles sit 5% smaller so focus pops (redundant with the frame).
 
+         fsKey sizes the UPPERCASE metadata key labels in the detail panels - measured against
+         the real Inter SemiBold advance widths ("DEVELOPER" = 5.897 em), it fits pKeyW on every
+         supported aspect ratio including 5:4 (uppercase at full fsMeta overflowed on 16:10).
+         gridSizeFull = the full-width grid region for the immersive (no-panel) gamelist variants.
+
          fsNav vs fsTab: fsNav sizes the section-strip labels (and the tabW* pill widths track
          it - ES-DE can't auto-fit a chip to text); fsTab sizes small utility text (grid art-less
          fallback, counts, eyebrows). Split so the nav can grow without inflating tile text.
@@ -42,20 +47,20 @@
             <fsHero>0.050</fsHero><fsHeader>0.044</fsHeader><fsList>0.032</fsList>
             <fsClock>0.027</fsClock><statusH>0.031</statusH><statusX>0.928</statusX><fsTitleWide>0.038</fsTitleWide><fsTitle>0.036</fsTitle>
             <fsCount>0.030</fsCount><fsButton>0.028</fsButton><fsLabel>0.027</fsLabel>
-            <fsMetaWide>0.026</fsMetaWide><fsMeta>0.025</fsMeta><fsTab>0.025</fsTab><fsNav>0.025</fsNav>
+            <fsMetaWide>0.026</fsMetaWide><fsMeta>0.025</fsMeta><fsTab>0.025</fsTab><fsNav>0.025</fsNav><fsKey>0.0195</fsKey>
             <!-- nav-tab pill geometry: pill width = measured label width + 0.024 padding;
                  centers/hints re-tracked per size (ES-DE can't auto-fit a chip to text). -->
             <tabX1>0.335</tabX1><tabX2>0.445</tabX2><tabX3>0.555</tabX3><tabX4>0.665</tabX4>
             <tabWLib>0.107</tabWLib><tabWFav>0.132</tabWFav><tabWRec>0.093</tabWRec><tabWPlat>0.135</tabWPlat>
             <pillH>0.042</pillH><l1X>0.256</l1X><r1X>0.758</r1X>
             <gridItemY>0.228</gridItemY><gridSpacing>0.013 0.018</gridSpacing>
-            <gridSize>0.506 0.755</gridSize>
+            <gridSize>0.506 0.755</gridSize><gridSizeFull>0.930 0.755</gridSizeFull>
             <heroKindY>0.285</heroKindY><heroNameY>0.325</heroNameY><heroSpecY>0.405</heroSpecY><heroCountY>0.45</heroCountY>
             <heroDescY>0.495</heroDescY><heroDescH>0.165</heroDescH>
             <heroCardY>0.26</heroCardY><heroCardH>0.43</heroCardH><heroLogoY>0.475</heroLogoY>   <!-- card hugs the top chrome; logo centred on the card -->
             <!-- detail panel (5 grid cols on 16:9): widest panel -> biggest video -->
             <pPanelX>0.576</pPanelX><pPanelW>0.424</pPanelW><pContentX>0.596</pContentX><pInnerW>0.384</pInnerW>
-            <pPanelCX>0.788</pPanelCX><pKeyW>0.085</pKeyW><pValueX>0.681</pValueX><pValueW>0.299</pValueW>
+            <pPanelCX>0.788</pPanelCX><pKeyW>0.095</pKeyW><pValueX>0.691</pValueX><pValueW>0.289</pValueW>
             <pPlayIconX>0.749</pPlayIconX><pPlayLabelX>0.772</pPlayLabelX><glCountY>0.122</glCountY>
             <pPlayW>0.256</pPlayW><pPlayX>0.724</pPlayX>
             <pTitleH>0.062</pTitleH><pVideoY>0.13</pVideoY><pVideoH>0.31</pVideoH>
@@ -69,19 +74,19 @@
             <fsHero>0.053</fsHero><fsHeader>0.048</fsHeader><fsList>0.035</fsList>
             <fsClock>0.028</fsClock><statusH>0.032</statusH><statusX>0.927</statusX><fsTitleWide>0.041</fsTitleWide><fsTitle>0.039</fsTitle>
             <fsCount>0.032</fsCount><fsButton>0.030</fsButton><fsLabel>0.029</fsLabel>
-            <fsMetaWide>0.028</fsMetaWide><fsMeta>0.027</fsMeta><fsTab>0.027</fsTab><fsNav>0.027</fsNav>
+            <fsMetaWide>0.028</fsMetaWide><fsMeta>0.027</fsMeta><fsTab>0.027</fsTab><fsNav>0.027</fsNav><fsKey>0.021</fsKey>
             <tabX1>0.324</tabX1><tabX2>0.441</tabX2><tabX3>0.559</tabX3><tabX4>0.676</tabX4>
             <tabWLib>0.114</tabWLib><tabWFav>0.141</tabWFav><tabWRec>0.099</tabWRec><tabWPlat>0.144</tabWPlat>
             <pillH>0.045</pillH><l1X>0.242</l1X><r1X>0.773</r1X>
             <gridPos>0.035 0.175</gridPos><listTop>0.035 0.175</listTop>
             <gridItemY>0.345</gridItemY><gridSpacing>0.015 0.020</gridSpacing>
-            <gridSize>0.602 0.745</gridSize>
+            <gridSize>0.602 0.745</gridSize><gridSizeFull>0.930 0.745</gridSizeFull>
             <heroKindY>0.295</heroKindY><heroNameY>0.335</heroNameY><heroSpecY>0.425</heroSpecY><heroCountY>0.47</heroCountY>
             <heroDescY>0.515</heroDescY><heroDescH>0.145</heroDescH>
             <heroCardY>0.27</heroCardY><heroCardH>0.42</heroCardH><heroLogoY>0.48</heroLogoY>
             <!-- detail panel (4 grid cols on 16:9): 2-row grid geometry, midway typography -->
             <pPanelX>0.672</pPanelX><pPanelW>0.328</pPanelW><pContentX>0.692</pContentX><pInnerW>0.288</pInnerW>
-            <pPanelCX>0.836</pPanelCX><pKeyW>0.095</pKeyW><pValueX>0.787</pValueX><pValueW>0.193</pValueW>
+            <pPanelCX>0.836</pPanelCX><pKeyW>0.105</pKeyW><pValueX>0.797</pValueX><pValueW>0.183</pValueW>
             <pPlayIconX>0.813</pPlayIconX><pPlayLabelX>0.836</pPlayLabelX><glCountY>0.130</glCountY>
             <pPlayW>0.192</pPlayW><pPlayX>0.788</pPlayX>
             <pTitleH>0.067</pTitleH><pVideoY>0.135</pVideoY><pVideoH>0.305</pVideoH>
@@ -95,19 +100,19 @@
             <fsHero>0.056</fsHero><fsHeader>0.052</fsHeader><fsList>0.038</fsList>
             <fsClock>0.030</fsClock><statusH>0.034</statusH><statusX>0.924</statusX><fsTitleWide>0.044</fsTitleWide><fsTitle>0.042</fsTitle>
             <fsCount>0.035</fsCount><fsButton>0.032</fsButton><fsLabel>0.031</fsLabel>
-            <fsMetaWide>0.030</fsMetaWide><fsMeta>0.029</fsMeta><fsTab>0.029</fsTab><fsNav>0.029</fsNav>
+            <fsMetaWide>0.030</fsMetaWide><fsMeta>0.029</fsMeta><fsTab>0.029</fsTab><fsNav>0.029</fsNav><fsKey>0.022</fsKey>
             <tabX1>0.312</tabX1><tabX2>0.437</tabX2><tabX3>0.562</tabX3><tabX4>0.688</tabX4>
             <tabWLib>0.121</tabWLib><tabWFav>0.150</tabWFav><tabWRec>0.105</tabWRec><tabWPlat>0.153</tabWPlat>
             <pillH>0.048</pillH><l1X>0.226</l1X><r1X>0.790</r1X>
             <gridPos>0.035 0.175</gridPos><listTop>0.035 0.175</listTop>
             <gridItemY>0.345</gridItemY><gridSpacing>0.015 0.020</gridSpacing>
-            <gridSize>0.602 0.745</gridSize>
+            <gridSize>0.602 0.745</gridSize><gridSizeFull>0.930 0.745</gridSizeFull>
             <heroKindY>0.305</heroKindY><heroNameY>0.345</heroNameY><heroSpecY>0.435</heroSpecY><heroCountY>0.485</heroCountY>
             <heroDescY>0.535</heroDescY><heroDescH>0.125</heroDescH>
             <heroCardY>0.28</heroCardY><heroCardH>0.41</heroCardH><heroLogoY>0.485</heroLogoY>
             <!-- detail panel (4 grid cols on 16:9) -->
             <pPanelX>0.672</pPanelX><pPanelW>0.328</pPanelW><pContentX>0.692</pContentX><pInnerW>0.288</pInnerW>
-            <pPanelCX>0.836</pPanelCX><pKeyW>0.10</pKeyW><pValueX>0.792</pValueX><pValueW>0.188</pValueW>
+            <pPanelCX>0.836</pPanelCX><pKeyW>0.115</pKeyW><pValueX>0.807</pValueX><pValueW>0.173</pValueW>
             <pPlayIconX>0.813</pPlayIconX><pPlayLabelX>0.836</pPlayLabelX><glCountY>0.135</glCountY>
             <pPlayW>0.192</pPlayW><pPlayX>0.788</pPlayX>
             <pTitleH>0.072</pTitleH><pVideoY>0.14</pVideoY><pVideoH>0.30</pVideoH>

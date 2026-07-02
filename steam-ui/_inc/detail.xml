@@ -51,25 +51,25 @@
              Values are single-line horizontal-container marquees (same idiom as the title):
              long scraped strings scroll instead of overflowing the column (no ellipsis in ES-DE). -->
         <text name="detailGenreKey"><pos>${pContentX} 0.485</pos><size>${pKeyW} 0.024</size><text>Genre</text><letterCase>uppercase</letterCase>
-            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsMeta}</fontSize><color>${cMuted}</color><zIndex>20</zIndex></text>
+            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsKey}</fontSize><color>${cMuted}</color><zIndex>20</zIndex></text>
         <text name="detailGenre"><pos>${pValueX} 0.485</pos><size>${pValueW} 0.024</size><metadata>genre</metadata><defaultValue>-</defaultValue>
             <container>true</container><containerType>horizontal</containerType>
             <fontPath>${fontSemiBold}</fontPath><fontSize>${fsMeta}</fontSize><color>${cText2}</color><zIndex>20</zIndex></text>
 
         <text name="detailDevKey"><pos>${pContentX} 0.523</pos><size>${pKeyW} 0.024</size><text>Developer</text><letterCase>uppercase</letterCase>
-            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsMeta}</fontSize><color>${cMuted}</color><zIndex>20</zIndex></text>
+            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsKey}</fontSize><color>${cMuted}</color><zIndex>20</zIndex></text>
         <text name="detailDeveloper"><pos>${pValueX} 0.523</pos><size>${pValueW} 0.024</size><metadata>developer</metadata><defaultValue>-</defaultValue>
             <container>true</container><containerType>horizontal</containerType>
             <fontPath>${fontSemiBold}</fontPath><fontSize>${fsMeta}</fontSize><color>${cText2}</color><zIndex>20</zIndex></text>
 
         <text name="detailPlayersKey"><pos>${pContentX} 0.561</pos><size>${pKeyW} 0.024</size><text>Players</text><letterCase>uppercase</letterCase>
-            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsMeta}</fontSize><color>${cMuted}</color><zIndex>20</zIndex></text>
+            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsKey}</fontSize><color>${cMuted}</color><zIndex>20</zIndex></text>
         <text name="detailPlayers"><pos>${pValueX} 0.561</pos><size>${pValueW} 0.024</size><metadata>players</metadata><defaultValue>-</defaultValue>
             <container>true</container><containerType>horizontal</containerType>
             <fontPath>${fontSemiBold}</fontPath><fontSize>${fsMeta}</fontSize><color>${cText2}</color><zIndex>20</zIndex></text>
 
         <text name="detailReleasedKey"><pos>${pContentX} 0.599</pos><size>${pKeyW} 0.024</size><text>Released</text><letterCase>uppercase</letterCase>
-            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsMeta}</fontSize><color>${cMuted}</color><zIndex>20</zIndex></text>
+            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsKey}</fontSize><color>${cMuted}</color><zIndex>20</zIndex></text>
         <datetime name="detailReleased"><pos>${pValueX} 0.599</pos><size>${pValueW} 0.024</size><metadata>releasedate</metadata><defaultValue>-</defaultValue><format>%Y</format>
             <fontPath>${fontSemiBold}</fontPath><fontSize>${fsMeta}</fontSize><color>${cText2}</color><zIndex>20</zIndex></datetime>
 

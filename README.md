@@ -31,17 +31,19 @@ It adapts to your display: a per-font-size type-and-density scale with a side-pa
 
 ## Variants
 
-Switch under **UI Settings → Theme variant**. There are **4 variants** — every combination of two independent choices. Default: **Hero (neon) · Grid**.
+Switch under **UI Settings → Theme variant**. There are **6 variants** — every combination of two independent choices. Default: **Hero (neon) · Grid**.
 
 - **System view:** `Hero (neon)` (dark gradient hero + focus-tracked white system logo) · `Hero (art)` (per-platform background art — placeholder until you add art, see below)
-- **Gamelist:** `Grid` (capsule grid + right detail panel) · `List` (scrollable list + wider detail panel)
+- **Gamelist:** `Grid` (capsule grid + right detail panel) · `List` (scrollable list + wider detail panel) · `Grid (immersive)` (a full-width wall of capsules with **no** detail panel — the real Big Picture library look; game info lives in the header and the capsules themselves)
 
 | Variant | System hero | Gamelist |
 | --- | --- | --- |
-| Hero (neon) · Grid *(default)* | neon | grid |
-| Hero (neon) · List | neon | list |
-| Hero (art) · Grid | art | grid |
-| Hero (art) · List | art | list |
+| Hero (neon) · Grid *(default)* | neon | grid + detail panel |
+| Hero (neon) · List | neon | list + detail panel |
+| Hero (neon) · Grid (immersive) | neon | full-width grid |
+| Hero (art) · Grid | art | grid + detail panel |
+| Hero (art) · List | art | list + detail panel |
+| Hero (art) · Grid (immersive) | art | full-width grid |
 
 ---
 
