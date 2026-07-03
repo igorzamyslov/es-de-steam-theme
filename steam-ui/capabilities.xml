@@ -37,10 +37,13 @@
         <startupToGamelist>fade</startupToGamelist>
     </transitions>
 
-    <!-- 2 system heroes x 2 gamelist layouts = 4 variants (detail media moved to the colorScheme axis).
-         First entry is the default: Hero (neon) · Grid. -->
+    <!-- 2 system heroes x 3 gamelist layouts = 6 variants (detail media moved to the colorScheme axis).
+         First entry is the default: Hero (neon) · Grid. Immersive = full-width capsule grid,
+         no detail panel (the real Big Picture library layout). -->
     <variant name="heroNeonGrid"><label language="en_US">Hero (neon) · Grid</label><selectable>true</selectable></variant>
     <variant name="heroNeonList"><label language="en_US">Hero (neon) · List</label><selectable>true</selectable></variant>
+    <variant name="heroNeonImmersive"><label language="en_US">Hero (neon) · Grid (immersive)</label><selectable>true</selectable></variant>
     <variant name="heroArtGrid"><label language="en_US">Hero (art) · Grid</label><selectable>true</selectable></variant>
     <variant name="heroArtList"><label language="en_US">Hero (art) · List</label><selectable>true</selectable></variant>
+    <variant name="heroArtImmersive"><label language="en_US">Hero (art) · Grid (immersive)</label><selectable>true</selectable></variant>
 </themeCapabilities>

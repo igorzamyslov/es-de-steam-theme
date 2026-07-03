@@ -42,3 +42,9 @@ repos:
         language: system
         pass_filenames: false
         files: \.xml$
+      - id: theme-vars
+        name: theme ${variables} all defined
+        entry: python3 scripts/check-theme-vars.py
+        language: system
+        pass_filenames: false
+        files: \.xml$

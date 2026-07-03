@@ -14,7 +14,10 @@
          per-system colour here would multiply (tint) the whole capsule and reintroduce the
          per-item carousel-tint glitch. -->
     <view name="system">
-        <!-- shelf label above the rail (Steam-style) -->
+        <!-- shelf label above the rail (Steam-style). Deliberately a FIXED label: per-tab
+             contextual labels ("YOUR LIBRARY" etc.) were considered and rejected — the rail's
+             CONTENT never changes (it always lists every system + collection), so a contextual
+             label would describe the focused tab while sitting on a shelf that shows everything. -->
         <text name="railLabel">
             <pos>0.05 0.715</pos><size>0.4 0.03</size>
             <text>ALL SYSTEMS</text>

@@ -1,133 +1,172 @@
 <theme>
-    <!-- Type scale + grid sizing per Theme Font Size. Included before the element files so these
-         variables are defined before use. clock + list are deliberately tamed.
-         NOTE: the grid uses itemScale 1.01 (very minor focus zoom). fractionalRows=false snaps rows
-         to itemY*itemScale, so itemY is trimmed a hair to keep the intended row counts at 1.01. -->
+    <!-- Type scale + grid sizing per Theme Font Size, HANDHELD-FIRST (2026-07-01 re-map):
+         ES-DE defaults to Medium, and the primary audience is 6-7" 720p/800p/1080p handhelds,
+         so Medium is tuned as the "7-inch comfortable" scale (body text >= 0.025 screen height,
+         3-row grid). Large = big 2-row grid (the most legible browsing on small screens).
+         X-Large = the same 2-row grid with couch/TV typography. clock + list stay tamed.
 
-    <!-- grid REGION defaults = desktop side-panel layout: grid x=0.035, P=0.035 gap, then the
+         Grid row snapping: fractionalRows=false snaps rows to itemY*itemScale. itemScale is 1.05
+         (a visible focus zoom - see gamelist_grid.xml), so all gridItemY values here are
+         pre-divided by 1.05: 3 rows medium = (0.755 - 2*0.018)/(3*1.05) = 0.228;
+         2 rows large/x-large = (0.745 - 0.020)/(2*1.05) = 0.345. The FOCUSED tile renders at
+         itemY*1.05; unfocused tiles sit 5% smaller so focus pops (redundant with the frame).
+
+         fsKey sizes the UPPERCASE metadata key labels in the detail panels - measured against
+         the real Inter SemiBold advance widths ("DEVELOPER" = 5.897 em), it fits pKeyW on every
+         supported aspect ratio including 5:4 (uppercase at full fsMeta overflowed on 16:10).
+         gridSizeFull = the full-width grid region for the immersive (no-panel) gamelist variants.
+
+         fsNav vs fsTab: fsNav sizes the section-strip labels (and the tabW* pill widths track
+         it - ES-DE can't auto-fit a chip to text); fsTab sizes small utility text (grid art-less
+         fallback, counts, eyebrows). Split so the nav can grow without inflating tile text.
+
+         Section-strip geometry (real Big Picture): the four tabs are CENTERED as a group with a
+         stadium pill behind the active label. tabX1-4 = per-size tab centers (wider tracking at
+         bigger fonts so labels/pills never collide), tabW* = pill width (label width + padding),
+         pillH = pill height, l1X/r1X = the L1/R1 quick-select hints flanking the group.
+         statusX = right edge of the battery/wifi cluster (battery sits LEFT of the clock, as in
+         Big Picture; the clock is pinned at x 0.978). -->
+
+    <!-- grid REGION defaults = side-panel layout: grid x=0.035, P=0.035 gap, then the
          detail panel runs flush to the right screen edge (x=1.0) so its media/content cover it. -->
     <variables>
-        <gridPos>0.035 0.155</gridPos>
+        <gridPos>0.035 0.165</gridPos>
         <gridFractional>false</gridFractional>
         <!-- list-view textlist top: font-size-aware (clears the count) but NOT pushed down on phone
              like gridPos, so the list variant stays correct on every aspect ratio -->
-        <listTop>0.035 0.155</listTop>
+        <listTop>0.035 0.165</listTop>
     </variables>
 
     <!-- detail panel vertical model (both grid detail.xml and list detail_wide.xml):
          title at y0.064 (aligned with the system header), 2-line box (pTitleH/pwTitleH so it wraps),
-         video right below filling to the bottom block (pVideoY/pVideoH, pw* for the wide list panel). -->
+         video right below filling to the bottom block (pVideoY/pVideoH, pw* for the wide list panel).
+         pDescH/pwDescH = a WHOLE number of description lines (fsMeta*1.35 line pitch) so the
+         vertical container never clips a line in half. -->
     <fontSize name="medium">
         <variables>
-            <fsHero>0.044</fsHero><fsHeader>0.032</fsHeader><fsList>0.026</fsList>
-            <fsClock>0.024</fsClock><statusH>0.028</statusH><clockX>0.890</clockX><fsTitleWide>0.028</fsTitleWide><fsTitle>0.026</fsTitle>
-            <fsCount>0.022</fsCount><fsButton>0.021</fsButton><fsLabel>0.020</fsLabel>
-            <fsMetaWide>0.019</fsMetaWide><fsMeta>0.0185</fsMeta><fsTab>0.018</fsTab>
-            <!-- nav-tab underline widths, tuned to each uppercase label and scaled with fsTab so
-                 the bar tracks the text as font size grows (ES-DE can't auto-fit a bar to text). -->
-            <unwLib>0.060</unwLib><unwFav>0.078</unwFav><unwRec>0.050</unwRec><unwPlat>0.080</unwPlat>
-            <gridItemY>0.240</gridItemY><gridSpacing>0.010 0.016</gridSpacing>
-            <gridSize>0.596 0.764</gridSize>
-            <heroKindY>0.34</heroKindY><heroNameY>0.375</heroNameY><heroSpecY>0.45</heroSpecY><heroCountY>0.49</heroCountY>
-            <heroDescY>0.535</heroDescY><heroDescH>0.125</heroDescH>
-            <heroCardY>0.315</heroCardY><heroCardH>0.375</heroCardH><heroLogoY>0.5025</heroLogoY>   <!-- info-panel hugs the block; logo centred on the card -->
-            <!-- detail panel (6 grid cols on 16:9): x/width + content x + media width -->
-            <pPanelX>0.666</pPanelX><pPanelW>0.334</pPanelW><pContentX>0.686</pContentX><pInnerW>0.294</pInnerW>
-            <pPanelCX>0.833</pPanelCX><pKeyW>0.07</pKeyW><pValueX>0.756</pValueX><pValueW>0.224</pValueW>
-            <pPlayIconX>0.809</pPlayIconX><pPlayLabelX>0.832</pPlayLabelX><glCountY>0.108</glCountY>
-            <pPlayW>0.196</pPlayW><pPlayX>0.784</pPlayX>
-            <pTitleH>0.05</pTitleH><pVideoY>0.118</pVideoY><pVideoH>0.322</pVideoH>
-            <pwTitleH>0.05</pwTitleH><pwVideoY>0.118</pwVideoY><pwVideoH>0.332</pwVideoH>
-        </variables>
-    </fontSize>
-    <fontSize name="large">
-        <variables>
             <fsHero>0.050</fsHero><fsHeader>0.044</fsHeader><fsList>0.032</fsList>
-            <fsClock>0.027</fsClock><statusH>0.031</statusH><clockX>0.882</clockX><fsTitleWide>0.038</fsTitleWide><fsTitle>0.036</fsTitle>
+            <fsClock>0.027</fsClock><statusH>0.031</statusH><statusX>0.928</statusX><fsTitleWide>0.038</fsTitleWide><fsTitle>0.036</fsTitle>
             <fsCount>0.030</fsCount><fsButton>0.028</fsButton><fsLabel>0.027</fsLabel>
-            <fsMetaWide>0.026</fsMetaWide><fsMeta>0.025</fsMeta><fsTab>0.025</fsTab>
-            <unwLib>0.083</unwLib><unwFav>0.108</unwFav><unwRec>0.069</unwRec><unwPlat>0.111</unwPlat>
-            <gridPos>0.035 0.165</gridPos><listTop>0.035 0.165</listTop>
-            <gridItemY>0.236</gridItemY><gridSpacing>0.013 0.018</gridSpacing>
-            <gridSize>0.506 0.755</gridSize>
-            <heroKindY>0.33</heroKindY><heroNameY>0.37</heroNameY><heroSpecY>0.45</heroSpecY><heroCountY>0.495</heroCountY>
-            <heroDescY>0.54</heroDescY><heroDescH>0.12</heroDescH>
-            <heroCardY>0.305</heroCardY><heroCardH>0.385</heroCardH><heroLogoY>0.4975</heroLogoY>
+            <fsMetaWide>0.026</fsMetaWide><fsMeta>0.025</fsMeta><fsTab>0.025</fsTab><fsNav>0.025</fsNav><fsKey>0.0195</fsKey>
+            <!-- nav-tab pill geometry: pill width = measured label width + 0.024 padding;
+                 centers/hints re-tracked per size (ES-DE can't auto-fit a chip to text). -->
+            <tabX1>0.335</tabX1><tabX2>0.445</tabX2><tabX3>0.555</tabX3><tabX4>0.665</tabX4>
+            <tabWLib>0.107</tabWLib><tabWFav>0.132</tabWFav><tabWRec>0.093</tabWRec><tabWPlat>0.135</tabWPlat>
+            <pillH>0.042</pillH><l1X>0.256</l1X><r1X>0.758</r1X>
+            <gridItemY>0.228</gridItemY><gridSpacing>0.013 0.018</gridSpacing>
+            <gridSize>0.506 0.755</gridSize><gridSizeFull>0.930 0.755</gridSizeFull>
+            <heroKindY>0.285</heroKindY><heroNameY>0.325</heroNameY><heroSpecY>0.405</heroSpecY><heroCountY>0.45</heroCountY>
+            <heroDescY>0.495</heroDescY><heroDescH>0.165</heroDescH>
+            <heroCardY>0.26</heroCardY><heroCardH>0.43</heroCardH><heroLogoY>0.475</heroLogoY>   <!-- card hugs the top chrome; logo centred on the card -->
             <!-- detail panel (5 grid cols on 16:9): widest panel -> biggest video -->
             <pPanelX>0.576</pPanelX><pPanelW>0.424</pPanelW><pContentX>0.596</pContentX><pInnerW>0.384</pInnerW>
-            <pPanelCX>0.788</pPanelCX><pKeyW>0.085</pKeyW><pValueX>0.681</pValueX><pValueW>0.299</pValueW>
+            <pPanelCX>0.788</pPanelCX><pKeyW>0.095</pKeyW><pValueX>0.691</pValueX><pValueW>0.289</pValueW>
             <pPlayIconX>0.749</pPlayIconX><pPlayLabelX>0.772</pPlayLabelX><glCountY>0.122</glCountY>
             <pPlayW>0.256</pPlayW><pPlayX>0.724</pPlayX>
             <pTitleH>0.062</pTitleH><pVideoY>0.13</pVideoY><pVideoH>0.31</pVideoH>
             <pwTitleH>0.064</pwTitleH><pwVideoY>0.132</pwVideoY><pwVideoH>0.318</pwVideoH>
+            <!-- 5 whole desc lines (0.025*1.35*5); wide panel 5 lines (0.026*1.35*5) -->
+            <pDescH>0.169</pDescH><pwDescH>0.176</pwDescH>
+        </variables>
+    </fontSize>
+    <fontSize name="large">
+        <variables>
+            <fsHero>0.053</fsHero><fsHeader>0.048</fsHeader><fsList>0.035</fsList>
+            <fsClock>0.028</fsClock><statusH>0.032</statusH><statusX>0.927</statusX><fsTitleWide>0.041</fsTitleWide><fsTitle>0.039</fsTitle>
+            <fsCount>0.032</fsCount><fsButton>0.030</fsButton><fsLabel>0.029</fsLabel>
+            <fsMetaWide>0.028</fsMetaWide><fsMeta>0.027</fsMeta><fsTab>0.027</fsTab><fsNav>0.027</fsNav><fsKey>0.021</fsKey>
+            <tabX1>0.324</tabX1><tabX2>0.441</tabX2><tabX3>0.559</tabX3><tabX4>0.676</tabX4>
+            <tabWLib>0.114</tabWLib><tabWFav>0.141</tabWFav><tabWRec>0.099</tabWRec><tabWPlat>0.144</tabWPlat>
+            <pillH>0.045</pillH><l1X>0.242</l1X><r1X>0.773</r1X>
+            <gridPos>0.035 0.175</gridPos><listTop>0.035 0.175</listTop>
+            <gridItemY>0.345</gridItemY><gridSpacing>0.015 0.020</gridSpacing>
+            <gridSize>0.602 0.745</gridSize><gridSizeFull>0.930 0.745</gridSizeFull>
+            <heroKindY>0.295</heroKindY><heroNameY>0.335</heroNameY><heroSpecY>0.425</heroSpecY><heroCountY>0.47</heroCountY>
+            <heroDescY>0.515</heroDescY><heroDescH>0.145</heroDescH>
+            <heroCardY>0.27</heroCardY><heroCardH>0.42</heroCardH><heroLogoY>0.48</heroLogoY>
+            <!-- detail panel (4 grid cols on 16:9): 2-row grid geometry, midway typography -->
+            <pPanelX>0.672</pPanelX><pPanelW>0.328</pPanelW><pContentX>0.692</pContentX><pInnerW>0.288</pInnerW>
+            <pPanelCX>0.836</pPanelCX><pKeyW>0.105</pKeyW><pValueX>0.797</pValueX><pValueW>0.183</pValueW>
+            <pPlayIconX>0.813</pPlayIconX><pPlayLabelX>0.836</pPlayLabelX><glCountY>0.130</glCountY>
+            <pPlayW>0.192</pPlayW><pPlayX>0.788</pPlayX>
+            <pTitleH>0.067</pTitleH><pVideoY>0.135</pVideoY><pVideoH>0.305</pVideoH>
+            <pwTitleH>0.069</pwTitleH><pwVideoY>0.137</pwVideoY><pwVideoH>0.313</pwVideoH>
+            <!-- 5 whole desc lines (0.027*1.35*5); wide panel 4 lines (0.028*1.35*4) -->
+            <pDescH>0.182</pDescH><pwDescH>0.151</pwDescH>
         </variables>
     </fontSize>
     <fontSize name="x-large">
         <variables>
             <fsHero>0.056</fsHero><fsHeader>0.052</fsHeader><fsList>0.038</fsList>
-            <fsClock>0.030</fsClock><statusH>0.034</statusH><clockX>0.872</clockX><fsTitleWide>0.044</fsTitleWide><fsTitle>0.042</fsTitle>
+            <fsClock>0.030</fsClock><statusH>0.034</statusH><statusX>0.924</statusX><fsTitleWide>0.044</fsTitleWide><fsTitle>0.042</fsTitle>
             <fsCount>0.035</fsCount><fsButton>0.032</fsButton><fsLabel>0.031</fsLabel>
-            <fsMetaWide>0.030</fsMetaWide><fsMeta>0.029</fsMeta><fsTab>0.029</fsTab>
-            <unwLib>0.097</unwLib><unwFav>0.126</unwFav><unwRec>0.081</unwRec><unwPlat>0.129</unwPlat>
+            <fsMetaWide>0.030</fsMetaWide><fsMeta>0.029</fsMeta><fsTab>0.029</fsTab><fsNav>0.029</fsNav><fsKey>0.022</fsKey>
+            <tabX1>0.312</tabX1><tabX2>0.437</tabX2><tabX3>0.562</tabX3><tabX4>0.688</tabX4>
+            <tabWLib>0.121</tabWLib><tabWFav>0.150</tabWFav><tabWRec>0.105</tabWRec><tabWPlat>0.153</tabWPlat>
+            <pillH>0.048</pillH><l1X>0.226</l1X><r1X>0.790</r1X>
             <gridPos>0.035 0.175</gridPos><listTop>0.035 0.175</listTop>
-            <gridItemY>0.357</gridItemY><gridSpacing>0.015 0.020</gridSpacing>
-            <gridSize>0.602 0.745</gridSize>
-            <heroKindY>0.32</heroKindY><heroNameY>0.36</heroNameY><heroSpecY>0.45</heroSpecY><heroCountY>0.50</heroCountY>
-            <heroDescY>0.55</heroDescY><heroDescH>0.11</heroDescH>
-            <heroCardY>0.295</heroCardY><heroCardH>0.395</heroCardH><heroLogoY>0.4925</heroLogoY>
+            <gridItemY>0.345</gridItemY><gridSpacing>0.015 0.020</gridSpacing>
+            <gridSize>0.602 0.745</gridSize><gridSizeFull>0.930 0.745</gridSizeFull>
+            <heroKindY>0.305</heroKindY><heroNameY>0.345</heroNameY><heroSpecY>0.435</heroSpecY><heroCountY>0.485</heroCountY>
+            <heroDescY>0.535</heroDescY><heroDescH>0.125</heroDescH>
+            <heroCardY>0.28</heroCardY><heroCardH>0.41</heroCardH><heroLogoY>0.485</heroLogoY>
             <!-- detail panel (4 grid cols on 16:9) -->
             <pPanelX>0.672</pPanelX><pPanelW>0.328</pPanelW><pContentX>0.692</pContentX><pInnerW>0.288</pInnerW>
-            <pPanelCX>0.836</pPanelCX><pKeyW>0.10</pKeyW><pValueX>0.792</pValueX><pValueW>0.188</pValueW>
+            <pPanelCX>0.836</pPanelCX><pKeyW>0.115</pKeyW><pValueX>0.807</pValueX><pValueW>0.173</pValueW>
             <pPlayIconX>0.813</pPlayIconX><pPlayLabelX>0.836</pPlayLabelX><glCountY>0.135</glCountY>
             <pPlayW>0.192</pPlayW><pPlayX>0.788</pPlayX>
             <pTitleH>0.072</pTitleH><pVideoY>0.14</pVideoY><pVideoH>0.30</pVideoH>
             <pwTitleH>0.074</pwTitleH><pwVideoY>0.142</pwVideoY><pwVideoH>0.308</pwVideoH>
+            <!-- 4 whole desc lines (0.029*1.35*4); wide panel 4 lines (0.030*1.35*4) -->
+            <pDescH>0.157</pDescH><pwDescH>0.162</pwDescH>
         </variables>
     </fontSize>
 
-    <!-- grid item WIDTH per aspect x size: itemX = itemY * (2/3) / (W:H) keeps tiles true 2:3 portrait. -->
+    <!-- grid item WIDTH per aspect x size: itemX = itemY * (2/3) / (W:H) keeps tiles true 2:3
+         portrait (itemY 0.228 -> base 0.152; itemY 0.345 -> base 0.230). large and x-large share
+         one 2-row geometry (they differ in typography only), so their itemX values are equal. -->
     <aspectRatio name="4:3, 5:4">
-        <fontSize name="medium"><variables><gridItemX>0.12</gridItemX></variables></fontSize>
-        <fontSize name="large"><variables><gridItemX>0.118</gridItemX></variables></fontSize>
-        <fontSize name="x-large"><variables><gridItemX>0.1785</gridItemX></variables></fontSize>
+        <fontSize name="medium"><variables><gridItemX>0.1140</gridItemX></variables></fontSize>
+        <fontSize name="large"><variables><gridItemX>0.1725</gridItemX></variables></fontSize>
+        <fontSize name="x-large"><variables><gridItemX>0.1725</gridItemX></variables></fontSize>
     </aspectRatio>
     <aspectRatio name="16:10">
-        <fontSize name="medium"><variables><gridItemX>0.10</gridItemX></variables></fontSize>
-        <fontSize name="large"><variables><gridItemX>0.0983</gridItemX></variables></fontSize>
-        <fontSize name="x-large"><variables><gridItemX>0.1488</gridItemX></variables></fontSize>
+        <fontSize name="medium"><variables><gridItemX>0.0950</gridItemX></variables></fontSize>
+        <fontSize name="large"><variables><gridItemX>0.1438</gridItemX></variables></fontSize>
+        <fontSize name="x-large"><variables><gridItemX>0.1438</gridItemX></variables></fontSize>
     </aspectRatio>
     <aspectRatio name="16:9">
-        <fontSize name="medium"><variables><gridItemX>0.0900</gridItemX></variables></fontSize>
-        <fontSize name="large"><variables><gridItemX>0.0885</gridItemX></variables></fontSize>
-        <fontSize name="x-large"><variables><gridItemX>0.1339</gridItemX></variables></fontSize>
+        <fontSize name="medium"><variables><gridItemX>0.0855</gridItemX></variables></fontSize>
+        <fontSize name="large"><variables><gridItemX>0.1294</gridItemX></variables></fontSize>
+        <fontSize name="x-large"><variables><gridItemX>0.1294</gridItemX></variables></fontSize>
     </aspectRatio>
 
-    <!-- PHONE / ULTRAWIDE now use the same desktop side-panel layout; only the per-font-size 2:3
-         capsule WIDTH differs by aspect (they inherit gridPos/gridSize/gridItemY from the font size).
-         itemX = itemY * (2/3) / (W:H), with itemY = the desktop per-font-size value. -->
+    <!-- PHONE / ULTRAWIDE use the same side-panel layout; only the per-font-size 2:3
+         capsule WIDTH differs by aspect (they inherit gridPos/gridSize/gridItemY from the font
+         size). itemX = itemY * (2/3) / (W:H). -->
     <aspectRatio name="19.5:9">
-        <fontSize name="medium"><variables><gridItemX>0.0738</gridItemX></variables></fontSize>
-        <fontSize name="large"><variables><gridItemX>0.0726</gridItemX></variables></fontSize>
-        <fontSize name="x-large"><variables><gridItemX>0.1098</gridItemX></variables></fontSize>
+        <fontSize name="medium"><variables><gridItemX>0.0702</gridItemX></variables></fontSize>
+        <fontSize name="large"><variables><gridItemX>0.1062</gridItemX></variables></fontSize>
+        <fontSize name="x-large"><variables><gridItemX>0.1062</gridItemX></variables></fontSize>
     </aspectRatio>
     <aspectRatio name="20:9">
-        <fontSize name="medium"><variables><gridItemX>0.0720</gridItemX></variables></fontSize>
-        <fontSize name="large"><variables><gridItemX>0.0708</gridItemX></variables></fontSize>
-        <fontSize name="x-large"><variables><gridItemX>0.1071</gridItemX></variables></fontSize>
+        <fontSize name="medium"><variables><gridItemX>0.0684</gridItemX></variables></fontSize>
+        <fontSize name="large"><variables><gridItemX>0.1035</gridItemX></variables></fontSize>
+        <fontSize name="x-large"><variables><gridItemX>0.1035</gridItemX></variables></fontSize>
     </aspectRatio>
     <aspectRatio name="21:9">
-        <fontSize name="medium"><variables><gridItemX>0.0686</gridItemX></variables></fontSize>
-        <fontSize name="large"><variables><gridItemX>0.0674</gridItemX></variables></fontSize>
-        <fontSize name="x-large"><variables><gridItemX>0.1020</gridItemX></variables></fontSize>
+        <fontSize name="medium"><variables><gridItemX>0.0651</gridItemX></variables></fontSize>
+        <fontSize name="large"><variables><gridItemX>0.0986</gridItemX></variables></fontSize>
+        <fontSize name="x-large"><variables><gridItemX>0.0986</gridItemX></variables></fontSize>
     </aspectRatio>
     <aspectRatio name="3:2">
-        <fontSize name="medium"><variables><gridItemX>0.1067</gridItemX></variables></fontSize>
-        <fontSize name="large"><variables><gridItemX>0.1049</gridItemX></variables></fontSize>
-        <fontSize name="x-large"><variables><gridItemX>0.1587</gridItemX></variables></fontSize>
+        <fontSize name="medium"><variables><gridItemX>0.1013</gridItemX></variables></fontSize>
+        <fontSize name="large"><variables><gridItemX>0.1533</gridItemX></variables></fontSize>
+        <fontSize name="x-large"><variables><gridItemX>0.1533</gridItemX></variables></fontSize>
     </aspectRatio>
     <aspectRatio name="5:3">
-        <fontSize name="medium"><variables><gridItemX>0.0960</gridItemX></variables></fontSize>
-        <fontSize name="large"><variables><gridItemX>0.0944</gridItemX></variables></fontSize>
-        <fontSize name="x-large"><variables><gridItemX>0.1428</gridItemX></variables></fontSize>
+        <fontSize name="medium"><variables><gridItemX>0.0912</gridItemX></variables></fontSize>
+        <fontSize name="large"><variables><gridItemX>0.1380</gridItemX></variables></fontSize>
+        <fontSize name="x-large"><variables><gridItemX>0.1380</gridItemX></variables></fontSize>
     </aspectRatio>
 </theme>

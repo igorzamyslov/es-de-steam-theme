@@ -3,7 +3,11 @@
     <variables>
         <specLine>${systemHardwareType}</specLine>
         <heroKind>Collection</heroKind>
+        <!-- no hero subject at all: the white label wordmark duplicated the info-card title on
+             the same screen. The card takes the freed width instead (wider description column). -->
         <heroColorOpacity>0</heroColorOpacity>
-        <heroLabelOpacity>1</heroLabelOpacity>
+        <heroLabelOpacity>0</heroLabelOpacity>
+        <heroCardW>0.66</heroCardW>
+        <heroTextW>0.60</heroTextW>
     </variables>
 </theme>

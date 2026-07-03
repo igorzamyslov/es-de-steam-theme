@@ -1,0 +1,62 @@
+<theme>
+    <include>./helpsystem.xml</include>
+    <include>./status.xml</include>
+
+    <!-- IMMERSIVE gamelist: a full-width capsule grid with NO detail panel - the real Steam
+         Big Picture library layout (wall of capsules under the tab row). Same grid element,
+         tile sizes and row counts as gamelist_grid.xml (gridItemX/gridItemY per aspect x font
+         size); only the region width differs (gridSizeFull, 0.035..0.965). Game info lives in
+         the header/count and each capsule; press the View Media button for a game's media.
+         Art-less tiles fall back to the game name automatically, so nothing is unidentifiable. -->
+    <view name="gamelist">
+        <image name="gridBg">
+            <pos>0 0</pos><size>1 1</size>
+            <path>./../assets/ui/grid-bg.svg</path>
+            <zIndex>1</zIndex>
+        </image>
+        <!-- header sits below the section-strip top bar (which ends at y 0.056) -->
+        <text name="glHeader">
+            <pos>0.035 0.064</pos><size>0.6 0.05</size>
+            <text>${systemName}</text>
+            <fontPath>${fontDisplay}</fontPath><fontSize>${fsHeader}</fontSize>
+            <color>${cText}</color><zIndex>20</zIndex>
+        </text>
+        <gamelistinfo name="glCount">
+            <pos>0.035 ${glCountY}</pos><size>0.3 0.03</size>
+            <fontPath>${fontSemiBold}</fontPath><fontSize>${fsTab}</fontSize>
+            <color>${cText2}</color><zIndex>20</zIndex>
+        </gamelistinfo>
+        <grid name="capsules">
+            <pos>${gridPos}</pos><size>${gridSizeFull}</size>
+            <imageType>cover, miximage, screenshot, marquee</imageType>
+            <!-- no defaultImage: the game name is the automatic fallback for art-less tiles -->
+            <textColor>${cText}</textColor>
+            <textBackgroundColor>00000000</textBackgroundColor>
+            <textRelativeScale>0.86</textRelativeScale>
+            <fontPath>${fontSemiBold}</fontPath>
+            <fontSize>${fsTab}</fontSize>
+            <itemSize>${gridItemX} ${gridItemY}</itemSize>
+            <itemSpacing>${gridSpacing}</itemSpacing>
+            <!-- itemScale 1.05: same visible focus zoom as the side-panel grid (itemY in
+                 scale.xml is pre-divided by 1.05 so rows snap right) -->
+            <itemScale>1.05</itemScale>
+            <scaleInwards>true</scaleInwards>
+            <fractionalRows>${gridFractional}</fractionalRows>
+            <!-- cover inset to 0.91 of the cell -> margin holds the bottom drop shadow; even gap to the frame -->
+            <imageFit>cover</imageFit>
+            <imageRelativeScale>0.91</imageRelativeScale>
+            <imageCornerRadius>${radTile}</imageCornerRadius>
+            <backgroundImage>./../assets/ui/capsule-shadow-soft.svg</backgroundImage>
+            <backgroundColor>ffffffff</backgroundColor>
+            <backgroundRelativeScale>1.0</backgroundRelativeScale>
+            <backgroundCornerRadius>${radTile}</backgroundCornerRadius>
+            <selectorImage>./../assets/ui/selector-frame.svg</selectorImage>
+            <selectorRelativeScale>1.0</selectorRelativeScale>
+            <selectorLayer>top</selectorLayer>
+            <unfocusedItemOpacity>1.0</unfocusedItemOpacity>
+            <unfocusedItemDimming>0.76</unfocusedItemDimming>
+            <unfocusedItemSaturation>0.7</unfocusedItemSaturation>
+            <zIndex>30</zIndex>
+        </grid>
+    </view>
+</theme>

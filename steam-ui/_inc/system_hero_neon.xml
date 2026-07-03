@@ -2,7 +2,7 @@
     <include>./helpsystem.xml</include>
     <include>./status.xml</include>
     <!-- official ES-DE per-system metadata FIRST: defines ${systemName} + ${systemColor} (hero
-         tint + platform tab underline + focused icon); must precede section-state, which reads it.
+         tint + platform tab pill + focused icon); must precede section-state, which reads it.
          section-accent below overrides ${systemColor} for the auto-collections. -->
     <include>./../system-metadata/_default.xml</include>
     <include>./../system-metadata/${system.theme}.xml</include>
@@ -13,7 +13,7 @@
     <!-- spec-line composition (after metadata so the nested vars resolve) -->
     <include>./spec-overrides/_default.xml</include>
     <include>./spec-overrides/${system.theme}.xml</include>
-    <!-- section-strip highlight state: which tab is active. Platform underline = ${systemColor};
+    <!-- section-strip highlight state: which tab is active. Platform pill = ${systemColor};
          the three collections use ${cAccent}. _default first, then per-collection override. -->
     <include>./section-state/_default.xml</include>
     <include>./section-state/${system.theme}.xml</include>
@@ -38,9 +38,12 @@
         </image>
         <!-- (heroBloom removed: the one-sided glow read as a dark band in the middle; the hero is
              now an even, uniform per-system tint over the dark base.) -->
-        <!-- hero subject: platforms show the white system logo (heroColorOpacity=1); the three
-             auto-collections fade it out (=0) and show the clean white text label below instead, so
-             the whole hero reads as uniform white wordmarks. -->
+        <!-- hero subject: platforms show the white system logo (heroColorOpacity=1). The three
+             auto-collections hide BOTH (label opacity is 0 too, set in spec-overrides/auto-*): a
+             giant "Recent" wordmark next to a card titled "Recent" was pure duplication on a 6-7"
+             screen — the collections spend the freed width on a wider info card instead
+             (${heroCardW}/${heroTextW}). heroLogoLabel is kept for any future system that wants
+             label mode. -->
         <image name="heroLogo">
             <pos>0.75 ${heroLogoY}</pos><origin>0.5 0.5</origin>
             <maxSize>0.46 0.46</maxSize>
@@ -68,7 +71,7 @@
         <!-- description card: solid dark backing so the text block stays legible over the hero;
              kept left of the hero logo. -->
         <image name="infoPanel">
-            <pos>0.03 ${heroCardY}</pos><size>0.47 ${heroCardH}</size>
+            <pos>0.03 ${heroCardY}</pos><size>${heroCardW} ${heroCardH}</size>
             <path>./../assets/ui/info-panel.svg</path>
             <zIndex>9</zIndex>
         </image>
@@ -81,7 +84,7 @@
             <color>${cAccent}</color><zIndex>10</zIndex>
         </text>
         <text name="sysName">
-            <pos>0.05 ${heroNameY}</pos><size>0.44 0.09</size>
+            <pos>0.05 ${heroNameY}</pos><size>${heroTextW} 0.09</size>
             <text>${systemName}</text>
             <container>true</container><containerType>horizontal</containerType>
             <fontPath>${fontDisplay}</fontPath><fontSize>${fsHero}</fontSize>
@@ -103,7 +106,7 @@
         </text>
         <!-- system description fills the empty space; scrolls if long; legible over the left scrim -->
         <text name="sysDesc">
-            <pos>0.05 ${heroDescY}</pos><size>0.44 ${heroDescH}</size>
+            <pos>0.05 ${heroDescY}</pos><size>${heroTextW} ${heroDescH}</size>
             <text>${systemDescription}</text>
             <container>true</container><containerType>vertical</containerType>
             <fontPath>${fontRegular}</fontPath><fontSize>${fsMeta}</fontSize>

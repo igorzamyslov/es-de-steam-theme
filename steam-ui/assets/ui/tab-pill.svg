@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 56" preserveAspectRatio="none">
+  <!-- Active-tab stadium pill (real Big Picture chips). White at 32% baked alpha; the element
+       <color> multiplies in the per-tab accent (section-state ${secUn*}), transparent = hidden.
+       Stretched to tabW* x pillH per tab/font-size: the rx/ry ends go slightly elliptical under
+       non-uniform stretch, invisible at the rendered ~45px height. -->
+  <rect x="1" y="1" width="298" height="54" rx="27" ry="27" fill="#ffffff" fill-opacity="0.32"/>
+</svg>
